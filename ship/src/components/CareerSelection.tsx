@@ -11,12 +11,12 @@ interface CareerSelectionProps {
 }
 
 const careers = [
-  { id: "merchant-navy", name: "Merchant Navy", icon: Ship, color: "sky", status: "Active", desc: "Command massive vessels across global oceans.", image: "/merchant-navy-card.png" },
-  { id: "doctor", name: "Doctor", icon: Stethoscope, color: "emerald", status: "Soon", desc: "Advanced robotic surgery and medical research.", image: "/doctor-card.png" },
-  { id: "game-dev", name: "Game Developer", icon: Code, color: "purple", status: "Soon", desc: "Architecting hyper-realistic virtual worlds.", image: "/game-dev-card.png" },
-  { id: "entrepreneur", name: "Entrepreneur", icon: Briefcase, color: "amber", status: "Soon", desc: "Build the next multi-planetary corporation.", image: "/entrepreneur-card.png" },
-  { id: "lawyer", name: "Lawyer", icon: Scale, color: "rose", status: "Soon", desc: "Interstellar law and corporate mediation.", image: "/lawyer-card.png" },
-  { id: "engineer", name: "Engineer", icon: Settings, color: "blue", status: "Soon", desc: "Design the future of planetary energy.", image: "/engineer-card.png" },
+  { id: "merchant-navy", name: "Merchant Navy", icon: Ship, color: "sky", status: "Active", desc: "Command massive vessels across global oceans.", image: "/navy-image.jpeg" },
+  { id: "doctor", name: "Doctor", icon: Stethoscope, color: "emerald", status: "Soon", desc: "Advanced robotic surgery and medical research.", image: "/doctor.png" },
+  { id: "game-dev", name: "Game Developer", icon: Code, color: "purple", status: "Soon", desc: "Architecting hyper-realistic virtual worlds.", image: "/game-dev.png" },
+  { id: "entrepreneur", name: "Entrepreneur", icon: Briefcase, color: "amber", status: "Soon", desc: "Build the next multi-planetary corporation.", image: "/entrepreneur.png" },
+  { id: "lawyer", name: "Lawyer", icon: Scale, color: "rose", status: "Soon", desc: "Interstellar law and corporate mediation.", image: "/lawyer.png" },
+  { id: "engineer", name: "Engineer", icon: Settings, color: "blue", status: "Soon", desc: "Design the future of planetary energy.", image: "/engineer.png" },
 ];
 
 export default function CareerSelection({ userName, onSelectMerchantNavy }: CareerSelectionProps) {
@@ -105,6 +105,14 @@ export default function CareerSelection({ userName, onSelectMerchantNavy }: Care
               {/* Card Holographic Background */}
               <div className="absolute inset-0 bg-gradient-to-br from-sky-500/5 via-transparent to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity" />
               <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/3px-tile.png')] opacity-[0.02]" />
+              
+              {/* Career Image Background */}
+              {career.image && (
+                <div 
+                  className="absolute inset-0 bg-cover bg-center opacity-40 group-hover:opacity-60 transition-opacity duration-700"
+                  style={{ backgroundImage: `url(${career.image})` }}
+                />
+              )}
               
               {/* Scanning Light Effect */}
               {career.status === "Active" && (
