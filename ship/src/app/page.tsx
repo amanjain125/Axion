@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import GeneralLanding from "@/components/GeneralLanding";
 import MerchantNavyIntro from "@/components/MerchantNavyIntro";
 import CareerSelection from "@/components/CareerSelection";
@@ -8,10 +8,13 @@ import Onboarding from "@/components/Onboarding";
 import Simulation from "@/components/Simulation";
 import Report from "@/components/Report";
 import DivingSequence from "@/components/DivingSequence";
+import CompanyInfo from "@/components/CompanyInfo";
+import SupportChatbot from "@/components/SupportChatbot";
+import AuthPage from "@/components/AuthPage";
 import AudioManager from "@/components/AudioManager";
 import { AnimatePresence } from "framer-motion";
 
-export type AppState = "general_landing" | "onboarding" | "selection" | "diving" | "merchant_navy_intro" | "simulation" | "report";
+export type AppState = "general_landing" | "onboarding" | "selection" | "diving" | "merchant_navy_intro" | "simulation" | "report" | "company" | "support" | "login" | "signup";
 
 interface UserPerformance {
   leadership: number;
@@ -41,7 +44,40 @@ export default function Home() {
     }
   });
 
-  const nextState = (next: AppState) => setState(next);
+  const nextState = (next: AppState | any) => {
+    const targetState = typeof next === "string" ? next : "onboarding";
+    setState(targetState);
+    const newHash = targetState === "general_landing" ? "" : `#${targetState}`;
+    if (window.location.hash !== newHash) {
+      window.history.pushState({ state: targetState }, "", newHash || "/");
+    }
+  };
+
+  useEffect(() => {
+    const handlePopState = () => {
+      let hash = window.location.hash.replace("#", "");
+      if (hash.includes("[object")) {
+        hash = "general_landing";
+        window.history.replaceState(null, "", "/");
+      }
+      setState((hash as AppState) || "general_landing");
+    };
+    window.addEventListener("popstate", handlePopState);
+    
+    // Sync initial state from hash
+    let initialHash = window.location.hash.replace("#", "");
+    if (initialHash && initialHash.includes("[object")) {
+      initialHash = "general_landing";
+      window.history.replaceState(null, "", "/");
+    }
+    
+    const validStates: AppState[] = ["general_landing", "onboarding", "selection", "diving", "merchant_navy_intro", "simulation", "report", "company", "support", "login", "signup"];
+    if (initialHash && validStates.includes(initialHash as AppState)) {
+      setState(initialHash as AppState);
+    }
+    
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
 
   return (
     <main className="relative min-h-screen w-full overflow-hidden bg-[#020410]">
@@ -49,7 +85,7 @@ export default function Home() {
         {state === "general_landing" && (
           <GeneralLanding 
             key="general_landing" 
-            onEnter={() => nextState("onboarding")} 
+            onEnter={(targetState) => nextState(targetState || "onboarding")} 
           />
         )}
 
@@ -94,6 +130,32 @@ export default function Home() {
             key="report" 
             userData={userData}
             onRestart={() => nextState("general_landing")}
+          />
+        )}
+
+        {state === "company" && (
+          <CompanyInfo 
+            key="company" 
+            onBack={() => nextState("general_landing")}
+          />
+        )}
+
+        {state === "support" && (
+          <SupportChatbot 
+            key="support" 
+            onBack={() => nextState("general_landing")}
+          />
+        )}
+
+        {(state === "login" || state === "signup") && (
+          <AuthPage 
+            key="auth"
+            initialMode={state}
+            onSuccess={(userName) => {
+              setUserData(prev => ({ ...prev, name: userName }));
+              nextState("selection");
+            }}
+            onBack={() => nextState("general_landing")}
           />
         )}
       </AnimatePresence>

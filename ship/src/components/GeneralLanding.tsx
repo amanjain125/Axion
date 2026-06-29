@@ -11,7 +11,7 @@ const Spline = dynamic(() => import("@splinetool/react-spline"), {
 });
 
 interface GeneralLandingProps {
-  onEnter: () => void;
+  onEnter: (targetState?: any) => void;
 }
 
 export default function GeneralLanding({ onEnter }: GeneralLandingProps) {
@@ -89,15 +89,22 @@ export default function GeneralLanding({ onEnter }: GeneralLandingProps) {
           <span className="text-2xl font-black tracking-tighter uppercase italic text-white">AXION</span>
         </div>
         
-        <div className="hidden md:flex items-center gap-10">
-          {['Simulations', 'Intelligence', 'Company', 'Support'].map(link => (
-            <a key={link} href="#" className="text-[10px] font-bold tracking-[0.3em] uppercase opacity-40 hover:opacity-100 transition-opacity">{link}</a>
+        <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-10 pointer-events-auto">
+          {[
+            { name: 'Simulations', state: 'selection' },
+            { name: 'Company', state: 'company' },
+            { name: 'Support', state: 'support' }
+          ].map(link => (
+            <button 
+              key={link.name} 
+              onClick={() => onEnter(link.state)} 
+              className="text-[10px] font-bold tracking-[0.3em] uppercase opacity-40 hover:opacity-100 transition-all hover:scale-105 cursor-pointer bg-transparent border-none text-white outline-none"
+            >
+              {link.name}
+            </button>
           ))}
         </div>
 
-        <button className="p-3 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
-          <Menu className="w-5 h-5" />
-        </button>
       </nav>
 
       {/* ── PRECISION ALIGNED CONTENT (LEFT SIDE) ───────────────────── */}
@@ -139,12 +146,7 @@ export default function GeneralLanding({ onEnter }: GeneralLandingProps) {
                 <ChevronRight className="w-6 h-6" />
               </motion.button>
 
-              <div className="hidden lg:flex items-center gap-4 text-slate-500 cursor-pointer hover:text-white transition-colors">
-                <div className="p-3 rounded-full border border-white/10 group-hover:border-white/30">
-                  <Target className="w-5 h-5 text-purple-400" />
-                </div>
-                <span className="text-[10px] font-bold tracking-[0.3em] uppercase">Explore Axion</span>
-              </div>
+
             </div>
           </motion.div>
         </div>

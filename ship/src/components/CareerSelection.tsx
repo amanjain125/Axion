@@ -73,7 +73,7 @@ export default function CareerSelection({ userName, onSelectMerchantNavy }: Care
             The Career <span className="text-sky-500 neon-text">Vault</span>
           </h1>
           <p className="text-slate-500 mt-4 font-light italic tracking-wide text-center">
-            Welcome back, Cadet <span className="text-white font-bold">{userName}</span>. Which future will you simulate today?
+            Welcome back, Cadet <span className="text-white font-bold">{userName || "Guest"}</span>. Which future will you simulate today?
           </p>
         </motion.div>
 

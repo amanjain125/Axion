@@ -12,9 +12,9 @@ interface OnboardingProps {
 interface FormData {
   name: string;
   age: string;
-  excitement: string;
-  pressure: string;
-  priority: string;
+  interest: string;
+  workspace: string;
+  approach: string;
   [key: string]: string;
 }
 
@@ -23,9 +23,9 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
   const [formData, setFormData] = useState<FormData>({
     name: "",
     age: "",
-    excitement: "",
-    pressure: "",
-    priority: "",
+    interest: "",
+    workspace: "",
+    approach: "",
   });
 
   const steps = [
@@ -38,24 +38,24 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
       ]
     },
     {
-      title: "Psychological Profile",
-      subtitle: "What excites you most in a career?",
-      options: ["Leadership", "Adventure", "Technology", "Creativity", "Helping People"],
-      field: "excitement",
+      title: "Leisure & Hobbies",
+      subtitle: "How do you prefer to spend a free weekend?",
+      options: ["Outdoors with Friends", "Reading or Gaming Solo", "Trying a New Hobby", "Volunteering or Helping"],
+      field: "interest",
       icon: Target
     },
     {
-      title: "Crisis Response",
-      subtitle: "How do you react under extreme pressure?",
-      options: ["Stay Calm", "Panic", "Think Quietly", "Take Charge"],
-      field: "pressure",
+      title: "Curiosity Driver",
+      subtitle: "What topic do you search online most often?",
+      options: ["How things work", "Human stories & history", "Creative art & music", "Science & environment"],
+      field: "workspace",
       icon: Shield
     },
     {
-      title: "Core Values",
-      subtitle: "What matters most to your future self?",
-      options: ["Money", "Freedom", "Stability", "Passion", "Travel"],
-      field: "priority",
+      title: "Daily Motivator",
+      subtitle: "What makes you feel most accomplished at the day's end?",
+      options: ["Creating something cool", "Solving a tough puzzle", "Making someone smile", "Learning a new skill"],
+      field: "approach",
       icon: Compass
     }
   ];
@@ -67,7 +67,7 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
       onComplete({
         name: formData.name,
         age: formData.age,
-        traits: [formData.excitement, formData.pressure, formData.priority]
+        traits: [formData.interest, formData.workspace, formData.approach].filter(Boolean)
       });
     }
   };
@@ -76,7 +76,6 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
 
   return (
     <div className="relative h-screen w-full flex items-center justify-center bg-[#01030a] overflow-hidden font-sans">
-      {/* Import Vault Font */}
       <style jsx global>{`
         @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700;900&display=swap');
         .font-studio { font-family: 'Space Grotesk', sans-serif; }
@@ -86,7 +85,6 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
       {/* Vault Cinematic Background Layer */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(14,165,233,0.1)_0%,transparent_70%)]" />
-        {/* Moving Grid */}
         <div className="absolute inset-0 bg-[linear-gradient(rgba(14,165,233,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(14,165,233,0.03)_1px,transparent_1px)] bg-[size:60px_60px] [transform:perspective(1000px)_rotateX(60deg)_translateY(-200px)] animate-pulse" />
       </div>
 
@@ -99,14 +97,14 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="w-full max-w-md p-10 bg-slate-900/40 backdrop-blur-3xl rounded-[2.5rem] border border-sky-500/20 shadow-[0_0_100px_rgba(0,0,0,0.8)] relative overflow-hidden group"
         >
-          {/* Vault Scanning Light Effect */}
+          {/* Scanning Light Effect */}
           <motion.div 
             className="absolute inset-0 bg-gradient-to-b from-transparent via-sky-500/10 to-transparent h-1/2 w-full z-10 pointer-events-none"
             animate={{ y: ["-100%", "200%"] }}
             transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
           />
 
-          {/* Top Detail - Vault Style */}
+          {/* Top Detail */}
           <div className="flex items-center justify-between mb-10 relative z-20">
             <div className="flex gap-1.5">
               {steps.map((_, i) => (
@@ -124,16 +122,12 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
             </div>
           </div>
 
-          <h3 className="text-3xl md:text-5xl font-black text-white mb-10 tracking-tighter uppercase leading-[0.95] font-studio relative z-20">
-            {currentStepData.subtitle.split(' ').map((word, i) => (
-              <span key={i} className={cn(i === 2 ? "text-sky-500 neon-text" : "")}>
-                {word}{' '}
-              </span>
-            ))}
+          <h3 className="text-xl md:text-2xl font-studio font-semibold text-slate-100 mb-8 tracking-tight leading-relaxed relative z-20">
+            {currentStepData?.subtitle}
           </h3>
 
           <div className="space-y-4 relative z-20">
-            {currentStepData.fields ? (
+            {currentStepData?.fields ? (
               <div className="grid grid-cols-1 gap-3">
                 {currentStepData.fields.map((f) => (
                   <motion.div 
@@ -154,7 +148,7 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
               </div>
             ) : (
               <div className="grid grid-cols-2 gap-3">
-                {currentStepData.options?.map((opt) => (
+                {currentStepData?.options?.map((opt) => (
                   <motion.button
                     key={opt}
                     whileHover={{ scale: 1.02, backgroundColor: "rgba(14,165,233,0.1)" }}
@@ -181,9 +175,9 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
             <button
               onClick={handleNext}
               disabled={
-                currentStepData.fields 
+                currentStepData?.fields 
                   ? !formData.name || !formData.age 
-                  : !formData[currentStepData.field as string]
+                  : !formData[currentStepData?.field as string]
               }
               className="group flex items-center gap-5 py-5 px-12 rounded-2xl bg-white text-black font-black tracking-[0.4em] uppercase transition-all hover:bg-sky-500 hover:text-white disabled:opacity-20 disabled:cursor-not-allowed font-studio relative overflow-hidden shadow-[0_0_30px_rgba(255,255,255,0.2)] hover:shadow-sky-400/40"
             >
@@ -194,7 +188,7 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
         </motion.div>
       </AnimatePresence>
 
-      {/* Decorative Side UI - Vault Style */}
+      {/* Decorative Side UI */}
       <div className="fixed top-1/2 left-10 -translate-y-1/2 flex flex-col gap-8 opacity-20 hidden xl:flex">
         <div className="h-40 w-[1px] bg-sky-500" />
         <span className="[writing-mode:vertical-lr] text-[9px] font-bold text-white uppercase tracking-[0.6em] font-studio">Neural Architecture</span>
